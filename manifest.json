@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Real Deal — AI Recommendation Filter",
+  "version": "1.0.0",
+  "description": "Detects sponsored-seeming product recommendations inside AI chatbot answers (ChatGPT, Claude, Gemini, Perplexity and more) and blurs/labels them. Runs 100% locally — no data ever leaves your browser.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Real Deal",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_idle",
+      "js": [
+        "src/brands.js",
+        "src/detector.js",
+        "src/overlay.js",
+        "src/content.js"
+      ],
+      "all_frames": false
+    }
+  ]
+}

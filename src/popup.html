@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Deal</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hd">
+    <div class="logo">🛡️ Real Deal</div>
+    <label class="switch" title="Enable / disable the filter">
+      <input type="checkbox" id="enabled" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><span id="statSponsored">0</span><label>sponsored</label></div>
+    <div class="stat"><span id="statPossible">0</span><label>possible</label></div>
+    <div class="stat"><span id="statReveals">0</span><label>revealed</label></div>
+  </section>
+
+  <section class="grp">
+    <div class="row">
+      <label for="mode">Action</label>
+      <select id="mode">
+        <option value="blur">Blur</option>
+        <option value="highlight">Highlight</option>
+        <option value="label">Label only</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="sensitivity">Sensitivity <span id="sensVal">1.0×</span></label>
+      <input type="range" id="sensitivity" min="0.5" max="2.0" step="0.1" value="1.0" />
+    </div>
+  </section>
+
+  <section class="grp">
+    <div class="row check">
+      <input type="checkbox" id="disableSite" />
+      <label for="disableSite">Disable on <b id="siteHost">this site</b></label>
+    </div>
+    <div class="row check">
+      <input type="checkbox" id="scanSite" />
+      <label for="scanSite">Scan this site (generic mode)</label>
+    </div>
+    <div class="row check">
+      <input type="checkbox" id="blockAll" />
+      <label for="blockAll">Scan every site (aggressive)</label>
+    </div>
+  </section>
+
+  <section class="grp">
+    <div class="row">
+      <label for="extraSites">Extra hostnames (one per line)</label>
+    </div>
+    <textarea id="extraSites" rows="3" placeholder="example.com&#10;my-ai-tool.io"></textarea>
+  </section>
+
+  <section class="grp">
+    <div class="row head">
+      <span>Recent flags</span>
+      <button id="clearStats" class="link">clear</button>
+    </div>
+    <ul id="recent" class="recent"></ul>
+    <div id="emptyRecent" class="empty">No recommendations flagged yet.</div>
+  </section>
+
+  <footer class="ft">Runs 100% locally · no data leaves your browser</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
